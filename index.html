@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+  <title>MarkGate（マークゲート）｜自分で選んだキャリアアドバイザーと、本気の転職を</title>
+  <meta name="description" content="MarkGate（マークゲート）は、実績あるキャリアアドバイザーを求職者が指名できる、ハイクラス転職のためのマッチングプラットフォームです。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Gabarito:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 900: '#0F1B2E', 800: '#14233C', 600: '#2C3E5C' },
+            ivory: '#F7F5F0',
+            line: '#E3DED3',
+            ink: { DEFAULT: '#1E2733', sub: '#5A6475', inverse: '#F7F5F0', 'inverse-sub': '#B9C1CF' },
+            brass: { DEFAULT: '#A8844F', light: '#C9AE80' },
+          },
+          fontFamily: {
+            serif: ['"Noto Serif JP"', '游明朝', '"Yu Mincho"', 'YuMincho', '"Hiragino Mincho Pro"', 'serif'],
+            mincho: ['"Shippori Mincho"', '游明朝', 'YuMincho', '"Hiragino Mincho Pro"', 'serif'],
+            cormorant: ['"Cormorant Garamond"', 'serif'],
+            gabarito: ['Gabarito', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="is-loading font-serif antialiased">
+
+  <!-- =====================================================
+       LOADING
+       ===================================================== -->
+  <div id="loading" class="loading fixed inset-0 z-[9999] flex cursor-pointer flex-col items-center justify-center bg-ivory" role="button" aria-label="CLICK TO SKIP">
+    <p id="loading-copy" class="vertical js-split font-mincho text-[20px] leading-[2.2] tracking-[0.3em] text-ink [writing-mode:vertical-rl] md:text-[26px]">
+      <span class="block">どの扉を開くかは、</span>
+      <span class="block">自分で決める。</span>
+    </p>
+    <div class="loading__brand mt-12 text-center">
+      <p class="font-cormorant text-[34px] font-medium leading-none tracking-[0.02em] text-navy-800 md:text-[44px]">MarkGate</p>
+      <p class="mt-3 font-gabarito text-[11px] font-medium tracking-[0.3em] text-navy-800 md:text-[12px]">EXECUTIVE CAREER PLATFORM</p>
+    </div>
+    <p class="loading__skip absolute bottom-[35px] left-0 w-full text-center font-gabarito text-[12px] font-medium tracking-[0.2em] text-ink-sub">CLICK TO SKIP</p>
+  </div>
+
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- =====================================================
+       HEADER (DAC)
+       ===================================================== -->
+  <div id="header-gradient" class="header-gradient pointer-events-none fixed left-0 top-0 z-[999] h-[72px] w-full lg:h-20" aria-hidden="true"></div>
+
+  <header id="header" class="header fixed left-0 top-0 z-[1000] w-full">
+    <div class="flex h-[72px] pl-[11px] md:pl-5 lg:h-20 lg:pl-[30px]">
+      <h1 class="relative z-[1002] flex items-center">
+        <a href="#" class="font-cormorant text-[28px] font-semibold leading-none tracking-[0.02em] transition-opacity duration-300 hover:opacity-70 lg:text-[30px]">MarkGate</a>
+      </h1>
+
+      <!-- PC nav -->
+      <nav class="ml-auto hidden flex-1 lg:flex" aria-label="グローバルナビゲーション">
+        <ul class="mx-auto flex w-full max-w-[600px] font-gabarito text-[15px] font-medium uppercase xl:text-[16px]">
+          <li class="flex-1"><a href="#" class="flex h-20 items-center justify-center"><span class="text-flip"><span class="text-flip__item text-flip__item--front">Home</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">Home</span></span></a></li>
+          <li class="flex-1"><a href="#about" class="flex h-20 items-center justify-center"><span class="text-flip"><span class="text-flip__item text-flip__item--front">Service</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">Service</span></span></a></li>
+          <li class="flex-1"><a href="#" class="flex h-20 items-center justify-center"><span class="text-flip"><span class="text-flip__item text-flip__item--front">Column</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">Column</span></span></a></li>
+          <li class="flex-1"><a href="#about" class="flex h-20 items-center justify-center"><span class="text-flip"><span class="text-flip__item text-flip__item--front">About us</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">About us</span></span></a></li>
+          <li class="flex-1"><a href="#contact" class="flex h-20 items-center justify-center"><span class="text-flip"><span class="text-flip__item text-flip__item--front">Contact</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">Contact</span></span></a></li>
+        </ul>
+        <ul class="ml-5 grid w-[300px] grid-cols-2 text-[14px] tracking-[0.1em]">
+          <li><a href="#" class="header__cell flex h-full items-center justify-center"><span class="text-flip"><span class="text-flip__item text-flip__item--front">ログイン</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">ログイン</span></span></a></li>
+          <li><a href="#contact" class="header__cell flex h-full items-center justify-center"><span class="text-flip"><span class="text-flip__item text-flip__item--front">登録申込（無料）</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">登録申込（無料）</span></span></a></li>
+        </ul>
+      </nav>
+
+      <!-- SP menu button -->
+      <div class="ml-auto w-[72px] lg:hidden">
+        <button id="menu-btn" class="menu-btn header__cell relative z-[1002] block h-[72px] w-full" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="sp-menu">
+          <span class="mx-auto block w-10"><span class="menu-btn__bar"></span><span class="menu-btn__bar"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SP menu (Gorakadan) -->
+  <nav id="sp-menu" class="sp-menu fixed inset-0 z-[1001] overflow-y-auto overflow-x-hidden bg-navy-900/90 pt-[72px] text-ink-inverse backdrop-blur-md lg:hidden" aria-label="メニュー">
+    <ul class="border-t border-ivory/60 pt-[43px] font-gabarito text-[18px] font-medium uppercase">
+      <li class="sp-menu__item"><a href="#" class="js-menu-link block px-6 py-4 leading-5">Home</a></li>
+      <li class="sp-menu__item"><a href="#about" class="js-menu-link block px-6 py-4 leading-5">Service</a></li>
+      <li class="sp-menu__item"><a href="#" class="js-menu-link block px-6 py-4 leading-5">Column</a></li>
+      <li class="sp-menu__item"><a href="#about" class="js-menu-link block px-6 py-4 leading-5">About us</a></li>
+      <li class="sp-menu__item"><a href="#contact" class="js-menu-link block px-6 py-4 leading-5">Contact</a></li>
+    </ul>
+    <ul class="mx-auto mt-[34px] w-[220px] pb-[50px]">
+      <li class="sp-menu__item">
+        <a href="#contact" class="js-menu-link block">
+          <span class="btn btn--inverse">
+            <span class="btn__icon btn__icon--l u-arrow"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+            <span>登録申込（無料）</span>
+            <span class="btn__icon btn__icon--r u-arrow"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="sp-menu__item mt-[15px]">
+        <a href="#" class="js-menu-link add-line mx-auto">
+          <span class="add-line__text">ログイン</span><span class="add-line__line"></span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- =====================================================
+         KV (DAC: fixed media + title / Gorakadan: center logo)
+         ===================================================== -->
+    <div id="kv-media" class="fixed inset-0 -z-10" aria-hidden="true">
+      <img src="assets/images/kv-bg.webp" alt="" class="h-full w-full object-cover">
+      <div class="absolute inset-0 bg-navy-900/30"></div>
+    </div>
+
+    <section id="kv" class="relative flex h-svh items-center justify-center overflow-hidden">
+      <div id="kv-logo" class="relative z-10 w-full text-center text-ink-inverse">
+        <h2 class="font-cormorant text-[80px] font-medium leading-none tracking-[-0.02em] md:text-[16.54vw] md:leading-[.9] 2xl:text-[238px]">
+          <span class="text-fade js-kv-anim">MarkGate</span>
+        </h2>
+        <p class="js-kv-anim mt-4 font-gabarito text-[11px] font-medium tracking-[0.3em] md:mt-6 md:text-[14px]" data-anim>EXECUTIVE CAREER PLATFORM</p>
+      </div>
+
+      <!-- news ticker (DAC .topNotice) -->
+      <aside class="js-kv-anim absolute bottom-5 left-5 z-10 w-[calc(100%-40px)] max-w-[453px] rounded-[4px] bg-ivory py-[10px] pr-12 text-ink md:bottom-10 md:left-[30px]" data-anim>
+        <div id="ticker" class="swiper h-[75px]">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide">
+              <a href="#news" class="block px-6 py-[17px]">
+                <time class="block font-gabarito text-[12px] font-medium leading-none" datetime="2026-09-01">2026.09.01</time>
+                <span class="mt-2 block truncate text-[14px] leading-[21px] md:text-[15px]">逆指名型転職マッチングサービス「MarkGate」を正式にサービス開始しました</span>
+              </a>
+            </li>
+            <li class="swiper-slide">
+              <a href="#news" class="block px-6 py-[17px]">
+                <time class="block font-gabarito text-[12px] font-medium leading-none" datetime="2026-08-24">2026.08.24</time>
+                <span class="mt-2 block truncate text-[14px] leading-[21px] md:text-[15px]">2026年9月のサービス開始に向けて、先行登録の受付を開始しました</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <button type="button" class="js-ticker-prev absolute right-4 top-1/2 -mt-4 flex h-8 w-8 -translate-y-1/2 items-center justify-center pt-3" aria-label="前のお知らせ">
+          <span class="u-arrow u-arrow--up w-[10px]"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor"><path d="M1 5l4-4 4 4"/></svg></span>
+        </button>
+        <button type="button" class="js-ticker-next absolute right-4 top-1/2 mt-4 flex h-8 w-8 -translate-y-1/2 items-center justify-center pb-3" aria-label="次のお知らせ">
+          <span class="u-arrow u-arrow--down w-[10px]"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor"><path d="M1 1l4 4 4-4"/></svg></span>
+        </button>
+      </aside>
+
+      <!-- scroll (DAC .topVis_scroll) -->
+      <p class="js-kv-anim absolute bottom-[130px] right-5 z-10 flex items-center font-gabarito text-[14px] font-medium text-ink-inverse md:bottom-[35px] md:right-[30px] md:text-[16px]" data-anim>
+        <span>(</span><span class="ml-[10px]">Scroll</span>
+        <span class="scroll-arrow ml-[5px] mr-[10px] block w-[9px] overflow-hidden"><svg class="block h-auto w-full" viewBox="0 0 10 16" fill="none" stroke="currentColor"><path d="M5 0v15M1 11l4 4 4-4"/></svg></span><span>)</span>
+      </p>
+    </section>
+
+    <!-- KV card (Gorakadan #kv-card) -->
+    <div id="kv-card" class="kv-card relative mx-auto mt-[38vw] flex w-[calc(100vw-28px)] flex-col items-center gap-y-10 pb-[3.8rem] pt-14 lg:mt-[min(6vw,90px)] lg:w-[max(36.5vw,560px)] lg:gap-y-12 lg:p-[2.36vw] lg:pb-[3.5vw]">
+      <div class="js-card-bg absolute left-0 top-0 z-0 h-full w-full bg-white"></div>
+      <div class="js-card-pic-wrap relative z-10 aspect-[3/4] w-3/5 overflow-hidden">
+        <img src="assets/images/kv-card.webp" alt="扉の向こうへ歩み出すビジネスパーソンの後ろ姿" class="js-card-pic h-full w-full object-cover">
+      </div>
+      <div class="js-card-copies relative z-10 flex flex-col items-start gap-y-8 whitespace-nowrap [writing-mode:vertical-rl] lg:gap-y-[max(2.4vw,36px)]">
+        <h2 class="kv-card__ttl js-card-ttl font-mincho text-[21px] leading-[1.9] tracking-[0.2em] lg:text-[max(1.8vw,28px)]">
+          <span>自分で選んだキャリアアドバイザーと</span>
+          <span>本気の転職を</span>
+        </h2>
+        <p class="kv-card__con text-[13px] leading-[1.9] tracking-[0.15em] lg:text-[max(0.9vw,14px)]">
+          <span>ハイクラス人材が、実績あるキャリアアドバイザーを指名して出会う。</span>
+          <span>品質保証型のマッチングプラットフォーム。</span>
+        </p>
+      </div>
+      <div class="relative z-10 flex flex-col items-center gap-y-6" data-anim>
+        <a href="#contact" class="block w-[220px]">
+          <span class="btn">
+            <span class="btn__icon btn__icon--l u-arrow"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+            <span>登録申込（無料）</span>
+            <span class="btn__icon btn__icon--r u-arrow"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+          </span>
+        </a>
+        <a href="#" class="add-line">
+          <span class="add-line__text">ログイン</span><span class="add-line__line"></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         01 ABOUT (Gorakadan rooms-area + DAC title)
+         ===================================================== -->
+    <div id="home-contents" class="mt-[160px] bg-ivory lg:mt-[max(8vw,120px)]">
+    <section id="about" class="inner relative overflow-hidden pt-[100px] lg:pt-[max(8vw,120px)]">
+      <div class="flex flex-wrap items-end justify-between gap-x-10">
+        <h2 class="font-cormorant text-[90px] md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px] font-medium leading-none text-navy-800"><span class="text-fade">About us</span></h2>
+        <span class="ml-auto font-cormorant text-[90px] md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px] font-light leading-none text-brass" aria-hidden="true"><span class="text-fade">01</span></span>
+      </div>
+
+      <div class="mt-10 lg:mt-[max(3.3vw,50px)] lg:grid lg:grid-cols-[auto_62%] lg:gap-x-[max(7vw,100px)]">
+        <!-- slider -->
+        <div class="lg:col-start-2 lg:row-start-1">
+          <div id="about-slider" class="swiper mask">
+            <div class="swiper-wrapper aspect-[16/9]">
+              <div class="swiper-slide overflow-hidden"><img src="assets/images/about-01.webp" alt="東京の街を望む会議室で面談するキャリアアドバイザーと求職者" class="h-full w-full object-cover"></div>
+              <div class="swiper-slide overflow-hidden"><img src="assets/images/about-02.webp" alt="窓辺で思索するキャリアアドバイザー" class="h-full w-full object-cover"></div>
+              <div class="swiper-slide overflow-hidden"><img src="assets/images/about-03.webp" alt="候補者の書類を見比べる手元" class="h-full w-full object-cover"></div>
+            </div>
+          </div>
+          <div class="js-about-pagination pagination-dots mt-5"></div>
+        </div>
+
+        <!-- text -->
+        <div class="mt-[3.2rem] lg:col-start-1 lg:row-start-1 lg:mt-0">
+          <h3 class="font-mincho text-[28px] font-semibold leading-[1.5] md:text-[33px] 2xl:text-[40px]" data-anim>担当アドバイザーを<br>自分で指名する</h3>
+          <div class="mt-8 space-y-[1em] text-[15px] leading-[2] lg:text-[16px]" data-anim>
+            <p>MarkGate（マークゲート）は、実績あるキャリアアドバイザーを求職者が指名できる、ハイクラス転職のためのマッチングプラットフォームです。</p>
+            <p>登録できるのは、各エージェントでトップクラスの実績を収め、審査を通過したアドバイザーのみ。実績と専門領域を見比べて、キャリアを預ける一人を、あなた自身が選べます。</p>
+          </div>
+
+          <ul class="relative mt-10 border-t border-line" data-anim>
+            <li class="grid grid-cols-[9em_auto] items-center border-b border-line py-[18px]">
+              <span class="font-cormorant text-[20px] font-medium tracking-[0.08em] text-navy-800 lg:text-[22px]">SCREENED</span>
+              <span class="text-[15px]">実績審査制</span>
+            </li>
+            <li class="grid grid-cols-[9em_auto] items-center border-b border-line py-[18px]">
+              <span class="font-cormorant text-[20px] font-medium tracking-[0.08em] text-navy-800 lg:text-[22px]">NOMINATE</span>
+              <span class="text-[15px]">完全指名制</span>
+            </li>
+            <li class="grid grid-cols-[9em_auto] items-center border-b border-line py-[18px]">
+              <span class="font-cormorant text-[20px] font-medium tracking-[0.08em] text-navy-800 lg:text-[22px]">FREE</span>
+              <span class="text-[15px]">利用は無料</span>
+            </li>
+          </ul>
+
+          <a href="#" class="add-line mt-8 lg:mt-10" data-anim>
+            <span class="add-line__text">サービス詳細を見る</span><span class="add-line__line"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         02 VISION & MISSION (DAC topAbout)
+         ===================================================== -->
+    <section id="vision" class="relative mt-[140px] overflow-hidden text-ink-inverse lg:mt-[max(13.5vw,200px)]">
+      <div class="absolute inset-0 z-0" aria-hidden="true">
+        <img src="assets/images/vision-bg.webp" alt="" class="h-full w-full object-cover">
+      </div>
+      <div id="vision-overlay" class="absolute inset-0 z-0 bg-gradient-to-t from-navy-900 from-[55%] to-navy-800/70" aria-hidden="true"></div>
+
+      <div class="inner relative z-10 pb-[112px] pt-[81px] md:pb-[160px] md:pt-[140px] lg:pb-[max(13.5vw,200px)] lg:pt-[max(10vw,150px)]">
+        <h2 class="sr-only">Vision &amp; Mission</h2>
+        <!-- VISION (DAC topService) -->
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-x-10">
+            <h3 class="font-cormorant text-[90px] md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px] font-medium leading-none "><span class="text-fade">Vision</span></h3>
+            <span class="ml-auto font-cormorant text-[90px] md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px] font-light leading-none text-brass-light" aria-hidden="true"><span class="text-fade">02</span></span>
+          </div>
+          <div class="mt-8 lg:ml-auto lg:mt-[35px] lg:w-[42%] lg:max-w-[609px]">
+            <p class="font-mincho text-[24px] font-semibold leading-[1.8] md:text-[30px] xl:text-[36px]" data-anim>自分の意志で<br>キャリアを切り開ける世界へ</p>
+            <p class="mt-8 text-[14px] leading-[2.2] text-ink-inverse-sub md:text-[16px]" data-anim>
+              人生を左右するほど重要な意思決定である、転職。<br class="hidden xl:inline">
+              誰に相談し、誰に支援してもらうかは、自分で決められるべき。<br class="hidden xl:inline">
+              どの扉を開けるかを、本人の意志で選べる世界をつくる。<br class="hidden xl:inline">
+              MarkGateはその入口になります。
+            </p>
+          </div>
+        </div>
+
+        <span class="draw-line mt-20 block h-px w-full bg-ivory/30 md:mt-28 lg:mt-[max(8vw,120px)]" data-draw aria-hidden="true"></span>
+
+        <!-- MISSION (DAC topService) -->
+        <div class="mt-16 md:mt-24 lg:mt-[max(6vw,90px)]">
+          <h3 class="font-cormorant text-[90px] font-medium leading-none md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px]">
+            <span class="text-fade">Mission</span>
+          </h3>
+          <div class="mt-8 lg:ml-auto lg:mt-[35px] lg:w-[42%] lg:max-w-[609px]">
+            <p class="font-mincho text-[24px] font-semibold leading-[1.8] md:text-[30px] xl:text-[36px]" data-anim>意志ある挑戦者に、<br>確かな伴走者を</p>
+            <p class="mt-8 text-[14px] leading-[2.2] text-ink-inverse-sub md:text-[16px]" data-anim>
+              実績あるキャリアアドバイザーとの出会いを通じて、<br class="hidden xl:inline">
+              求職者が自分らしい選択を重ねられる環境をつくります。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         03 NEWS (Gorakadan news-area)
+         ===================================================== -->
+    <section id="news" class="inner relative bg-ivory pt-[100px] lg:pt-[max(13.5vw,200px)]">
+      <div class="flex flex-wrap items-end justify-between gap-x-10">
+        <h2 class="font-cormorant text-[90px] md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px] font-medium leading-none text-navy-800"><span class="text-fade">News</span></h2>
+        <span class="ml-auto font-cormorant text-[90px] md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px] font-light leading-none text-brass" aria-hidden="true"><span class="text-fade">03</span></span>
+      </div>
+
+      <div class="relative mt-10 flex flex-col lg:ml-auto lg:mt-[max(3.3vw,50px)] lg:w-[62%]" data-anim>
+        <div class="absolute left-0 top-0 h-px w-full bg-line"></div>
+        <a href="#" class="news-link relative flex flex-col py-[22px] lg:grid lg:grid-cols-[4fr_6fr_auto] lg:items-center lg:py-[max(1.6vw,24px)]">
+          <div class="news-link__line absolute bottom-0 left-0 h-px w-full bg-line"></div>
+          <div class="grid grid-cols-[100px_auto] items-center lg:grid-cols-[1fr_2fr]">
+            <time class="font-cormorant text-[16px] font-medium leading-none lg:text-[max(1.1vw,17px)]" datetime="2026-09-01">2026.09.01</time>
+            <p class="text-[13px] leading-none text-ink-sub lg:text-[max(0.9vw,14px)]">お知らせ</p>
+          </div>
+          <p class="mt-4 text-[15px] leading-[1.8] lg:mt-0 lg:text-[max(1vw,16px)]">逆指名型転職マッチングサービス「MarkGate」を正式にサービス開始しました</p>
+          <span class="u-arrow absolute right-0 top-[26px] w-[16px] lg:static lg:ml-8"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+        </a>
+        <a href="#" class="news-link relative flex flex-col py-[22px] lg:grid lg:grid-cols-[4fr_6fr_auto] lg:items-center lg:py-[max(1.6vw,24px)]">
+          <div class="news-link__line absolute bottom-0 left-0 h-px w-full bg-line"></div>
+          <div class="grid grid-cols-[100px_auto] items-center lg:grid-cols-[1fr_2fr]">
+            <time class="font-cormorant text-[16px] font-medium leading-none lg:text-[max(1.1vw,17px)]" datetime="2026-08-24">2026.08.24</time>
+            <p class="text-[13px] leading-none text-ink-sub lg:text-[max(0.9vw,14px)]">お知らせ</p>
+          </div>
+          <p class="mt-4 text-[15px] leading-[1.8] lg:mt-0 lg:text-[max(1vw,16px)]">2026年9月のサービス開始に向けて、先行登録の受付を開始しました</p>
+          <span class="u-arrow absolute right-0 top-[26px] w-[16px] lg:static lg:ml-8"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         04 FLOW (Gorakadan wellness slider + DAC title)
+         ===================================================== -->
+    <section id="flow" class="relative mt-[140px] overflow-hidden bg-white pl-[var(--baseX)] pt-[100px] lg:mt-[max(13.5vw,200px)] lg:pt-[max(8vw,120px)]">
+      <div class="pr-[var(--baseX)]">
+        <div class="flex flex-wrap items-end justify-between gap-x-10">
+          <h2 class="font-cormorant text-[90px] md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px] font-medium leading-none text-navy-800"><span class="text-fade">Flow</span></h2>
+          <span class="ml-auto font-cormorant text-[90px] md:text-[140px] lg:text-[13.56vw] 2xl:text-[210px] font-light leading-none text-brass" aria-hidden="true"><span class="text-fade">04</span></span>
+          </div>
+        <div class="mt-8 lg:ml-auto lg:mt-[35px] lg:w-[42%] lg:max-w-[609px]">
+          <h3 class="font-mincho text-[28px] font-semibold leading-[1.5] md:text-[33px] 2xl:text-[40px]" data-anim>ご利用の流れ</h3>
+          <p class="mt-6 text-[15px] leading-[2] lg:text-[16px]" data-anim>ご登録から面談まで、すべてオンラインで完結します。詳しい仕組みや審査基準は、サービス紹介ページをご覧ください。</p>
+        </div>
+      </div>
+
+      <div class="mt-10 lg:mt-[max(4vw,60px)]">
+        <div id="flow-slider" class="swiper">
+          <ol class="swiper-wrapper">
+            <li class="swiper-slide !w-[78%] pr-4 md:!w-[44%] lg:!w-[32%] lg:pr-[4vw]">
+              <div class="mask aspect-[3/2] overflow-hidden"><img src="assets/images/flow-01.webp" alt="ノートPCで会員登録をする手元" loading="lazy" class="h-full w-full object-cover"></div>
+              <div class="mt-5 lg:mt-7">
+                <p class="font-cormorant text-[48px] font-light leading-none text-brass lg:text-[max(3.6vw,52px)]">01</p>
+                <div class="mt-4 lg:mt-5">
+                  <h4 class="font-mincho text-[18px] font-semibold tracking-[0.1em] lg:text-[max(1.2vw,18px)]">会員登録</h4>
+                  <p class="mt-2 text-[14px] leading-[1.75] text-ink-sub lg:text-[max(0.9vw,14px)]">基本情報とご経歴を登録。ご利用は無料です。</p>
+                </div>
+              </div>
+            </li>
+            <li class="swiper-slide !w-[78%] pr-4 md:!w-[44%] lg:!w-[32%] lg:pr-[4vw]">
+              <div class="mask aspect-[3/2] overflow-hidden"><img src="assets/images/flow-02.webp" alt="登録内容の書類を確認する手元" loading="lazy" class="h-full w-full object-cover"></div>
+              <div class="mt-5 lg:mt-7">
+                <p class="font-cormorant text-[48px] font-light leading-none text-brass lg:text-[max(3.6vw,52px)]">02</p>
+                <div class="mt-4 lg:mt-5">
+                  <h4 class="font-mincho text-[18px] font-semibold tracking-[0.1em] lg:text-[max(1.2vw,18px)]">審査</h4>
+                  <p class="mt-2 text-[14px] leading-[1.75] text-ink-sub lg:text-[max(0.9vw,14px)]">ご登録内容を確認のうえ、ご利用のご案内をお届けします。</p>
+                </div>
+              </div>
+            </li>
+            <li class="swiper-slide !w-[78%] pr-4 md:!w-[44%] lg:!w-[32%] lg:pr-[4vw]">
+              <div class="mask aspect-[3/2] overflow-hidden"><img src="assets/images/flow-03.webp" alt="タブレットでアドバイザーのプロフィールを比較する男性" loading="lazy" class="h-full w-full object-cover"></div>
+              <div class="mt-5 lg:mt-7">
+                <p class="font-cormorant text-[48px] font-light leading-none text-brass lg:text-[max(3.6vw,52px)]">03</p>
+                <div class="mt-4 lg:mt-5">
+                  <h4 class="font-mincho text-[18px] font-semibold tracking-[0.1em] lg:text-[max(1.2vw,18px)]">探す</h4>
+                  <p class="mt-2 text-[14px] leading-[1.75] text-ink-sub lg:text-[max(0.9vw,14px)]">実績・専門領域・支援スタイルからアドバイザーを比較。</p>
+                </div>
+              </div>
+            </li>
+            <li class="swiper-slide !w-[78%] pr-4 md:!w-[44%] lg:!w-[32%] lg:pr-[4vw]">
+              <div class="mask aspect-[3/2] overflow-hidden"><img src="assets/images/flow-04.webp" alt="タブレットでアドバイザーを指名する手元" loading="lazy" class="h-full w-full object-cover"></div>
+              <div class="mt-5 lg:mt-7">
+                <p class="font-cormorant text-[48px] font-light leading-none text-brass lg:text-[max(3.6vw,52px)]">04</p>
+                <div class="mt-4 lg:mt-5">
+                  <h4 class="font-mincho text-[18px] font-semibold tracking-[0.1em] lg:text-[max(1.2vw,18px)]">指名する</h4>
+                  <p class="mt-2 text-[14px] leading-[1.75] text-ink-sub lg:text-[max(0.9vw,14px)]">キャリアを預けたい一人に、直接指名を送ります。</p>
+                </div>
+              </div>
+            </li>
+            <li class="swiper-slide !w-[78%] pr-4 md:!w-[44%] lg:!w-[32%] lg:pr-[4vw]">
+              <div class="mask aspect-[3/2] overflow-hidden"><img src="assets/images/flow-05.webp" alt="オフィスを並んで歩くアドバイザーと求職者" loading="lazy" class="h-full w-full object-cover"></div>
+              <div class="mt-5 lg:mt-7">
+                <p class="font-cormorant text-[48px] font-light leading-none text-brass lg:text-[max(3.6vw,52px)]">05</p>
+                <div class="mt-4 lg:mt-5">
+                  <h4 class="font-mincho text-[18px] font-semibold tracking-[0.1em] lg:text-[max(1.2vw,18px)]">面談・伴走</h4>
+                  <p class="mt-2 text-[14px] leading-[1.75] text-ink-sub lg:text-[max(0.9vw,14px)]">面談から選考、内定、入社まで。決断のそばに伴走します。</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="flex items-center pr-[var(--baseX)] pt-10 lg:pt-[max(2.7vw,40px)]">
+          <div class="js-flow-scrollbar flow-scrollbar swiper-scrollbar hidden lg:block"></div>
+          <div class="js-flow-pagination pagination-dots lg:hidden"></div>
+        </div>
+      </div>
+      <div class="h-[100px] lg:h-[max(8vw,120px)]" aria-hidden="true"></div>
+    </section>
+
+    <!-- =====================================================
+         CONTACT (DAC gContact)
+         ===================================================== -->
+    <section id="contact" class="relative bg-ivory pb-[80px] pt-[100px] lg:pb-[132px] lg:pt-[max(10vw,150px)]">
+      <div class="inner text-center">
+        <h2 class="font-mincho text-[22px] font-semibold leading-[1.8] md:text-[30px] xl:text-[36px]" data-anim>自分で選んだキャリアアドバイザーと、<br class="hidden md:inline">本気の転職を。</h2>
+        <p class="mt-6 text-[14px] leading-[2] text-ink-sub md:text-[16px]" data-anim>実績トップクラスのキャリアアドバイザーが、あなたの相談を待っています。</p>
+      </div>
+
+      <div class="mx-auto mt-12 max-w-[1860px] px-5 md:px-[30px] lg:mt-16">
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+          <a href="#" class="contact-box group relative block overflow-hidden rounded-[2px] md:rounded-[4px]" data-anim="up">
+            <div class="absolute inset-0 z-0"><img src="assets/images/contact-entry.webp" alt="" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="absolute inset-0 z-[1] bg-gradient-to-tr from-navy-800/90 to-navy-600/90"></div>
+            <div class="relative z-[2] flex min-h-[300px] flex-col items-center justify-center text-ink-inverse lg:min-h-[min(35.6vw,650px)]">
+              <p class="font-cormorant text-[56px] font-medium leading-none md:text-[58px] lg:text-[min(7.15vw,110px)]">Entry</p>
+              <div class="mt-8 w-[220px] lg:mt-[min(2.55vw,49px)]">
+                <span class="btn btn--inverse">
+                  <span class="btn__icon btn__icon--l u-arrow"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+                  <span>登録申込（無料）</span>
+                  <span class="btn__icon btn__icon--r u-arrow"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+                </span>
+              </div>
+            </div>
+          </a>
+          <a href="#" class="contact-box group relative block overflow-hidden rounded-[2px] md:rounded-[4px]" data-anim="up">
+            <div class="absolute inset-0 z-0"><img src="assets/images/contact-inquiry.webp" alt="" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="absolute inset-0 z-[1] bg-gradient-to-tr from-navy-800/90 to-navy-600/90"></div>
+            <div class="relative z-[2] flex min-h-[300px] flex-col items-center justify-center text-ink-inverse lg:min-h-[min(35.6vw,650px)]">
+              <p class="font-cormorant text-[56px] font-medium leading-none md:text-[58px] lg:text-[min(7.15vw,110px)]">Contact</p>
+              <div class="mt-8 w-[220px] lg:mt-[min(2.55vw,49px)]">
+                <span class="btn btn--inverse">
+                  <span class="btn__icon btn__icon--l u-arrow"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+                  <span>お問い合わせ</span>
+                  <span class="btn__icon btn__icon--r u-arrow"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <!-- =====================================================
+       FOOTER (DAC gFooter)
+       ===================================================== -->
+  <footer class="relative z-[1] bg-navy-900 shadow-[0_100vh_0_#0F1B2E] pt-[67px] text-ink-inverse md:pt-[86px]">
+    <div class="inner">
+      <div class="md:flex md:items-start md:justify-between">
+        <p class="font-cormorant text-[40px] font-medium leading-none tracking-[0.02em] lg:text-[56px]"><a href="#" class="transition-opacity duration-300 hover:opacity-70">MarkGate</a></p>
+        <ul class="mt-12 font-gabarito text-[16px] font-medium uppercase leading-5 md:mt-0 md:w-[200px]">
+          <li><a href="#" class="block py-3"><span class="text-flip"><span class="text-flip__item text-flip__item--front">Home</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">Home</span></span></a></li>
+          <li><a href="#about" class="block py-3"><span class="text-flip"><span class="text-flip__item text-flip__item--front">Service</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">Service</span></span></a></li>
+          <li><a href="#" class="block py-3"><span class="text-flip"><span class="text-flip__item text-flip__item--front">Column</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">Column</span></span></a></li>
+          <li><a href="#about" class="block py-3"><span class="text-flip"><span class="text-flip__item text-flip__item--front">About us</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">About us</span></span></a></li>
+          <li><a href="#contact" class="block py-3"><span class="text-flip"><span class="text-flip__item text-flip__item--front">Contact</span><span class="text-flip__item text-flip__item--back" aria-hidden="true">Contact</span></span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-[84px] border-t border-ivory/30 pb-[46px] pt-[40px] md:mt-[130px] md:py-[34px] lg:mt-[196px]">
+      <div class="inner flex flex-col items-center gap-y-6 md:flex-row md:justify-between">
+        <div class="flex gap-x-8 text-[12px] tracking-[0.15em] text-ink-inverse-sub">
+          <a href="#" class="link-line">プライバシーポリシー</a>
+          <a href="#" class="link-line">利用規約</a>
+        </div>
+        <p class="text-[10px] tracking-[0.05em] text-ink-inverse-sub md:text-[12px]">© MarkGate Inc.（マークゲート株式会社）All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

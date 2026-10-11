@@ -1,0 +1,353 @@
+@charset "UTF-8";
+/* =========================================================
+   MarkGate  -  custom styles (Tailwind 補完用)
+   参照: gorakadan.com/fuji , dac-web.co.jp
+   ========================================================= */
+
+:root {
+  /* base */
+  --color-navy-900: #0F1B2E;
+  --color-navy-800: #14233C;
+  --color-navy-600: #2C3E5C;
+  --color-ivory: #F7F5F0;
+  --color-white: #FFFFFF;
+  --color-line: #E3DED3;
+  /* text */
+  --text-primary: #1E2733;
+  --text-secondary: #5A6475;
+  --text-inverse: #F7F5F0;
+  --text-inverse-sub: #B9C1CF;
+  /* accent */
+  --color-brass: #A8844F;
+  --color-brass-light: #C9AE80;
+
+  /* layout (Gorakadan) */
+  --baseX: max(4.054vw, 42px);
+  --leftGap: min(4vw, 60px);
+  /* easing (Gorakadan) */
+  --easing-easeOut01: cubic-bezier(0.67, 0.31, 0.15, 1);
+  --easing-easeOut02: cubic-bezier(0.11, 0.58, 0.26, 1.01);
+}
+@media (max-width: 767px) {
+  :root { --baseX: 20px; }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--color-ivory);
+  color: var(--text-primary);
+  letter-spacing: .07em;
+  font-feature-settings: "palt";
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+body.is-loading { overflow: hidden; }
+
+.inner { padding-left: var(--baseX); padding-right: var(--baseX); }
+
+/* ---------------------------------------------------------
+   Noise overlay (DAC .gBgNoise)
+   --------------------------------------------------------- */
+.bg-noise {
+  position: fixed; inset: 0; z-index: 10000; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+/* ---------------------------------------------------------
+   Dummy photo
+   --------------------------------------------------------- */
+.ph {
+  position: relative; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background-color: #CFCFCF; color: #7A7A7A;
+  font-family: "Gabarito", sans-serif; font-size: 12px; letter-spacing: .12em;
+  text-align: center; line-height: 1.6;
+}
+.ph--dark { background-color: #9A9A9A; color: #6E6E6E; }
+
+/* ---------------------------------------------------------
+   Loading (Gorakadan: 白背景フェード + 文字ブラー)
+   --------------------------------------------------------- */
+.loading {
+  transition: opacity 1.2s linear, visibility 1.2s linear;
+}
+.loading.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading__brand,
+.loading__skip { opacity: 0; transition: opacity 1s linear; }
+.loading.is-show .loading__brand { opacity: 1; transition-delay: 1.6s; }
+.loading.is-show .loading__skip { opacity: 1; transition-delay: 2s; }
+
+/* ---------------------------------------------------------
+   char reveal (Gorakadan .char-i)
+   --------------------------------------------------------- */
+.char-i {
+  display: inline-block;
+  opacity: 0; filter: blur(6px); transform: translateY(1em);
+  transition: opacity 1s linear, filter 1s linear, transform 1s var(--easing-easeOut01);
+}
+.is-show .char-i,
+.char-i.is-show { opacity: 1; filter: blur(0); transform: translateY(0); }
+.vertical .char-i { transform: translateY(-.6em); }
+.vertical.is-show .char-i { transform: translateY(0); }
+
+/* ---------------------------------------------------------
+   Scroll fade (DAC [data-animation])
+   --------------------------------------------------------- */
+[data-anim] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 1s;
+  transition-delay: .2s;
+}
+[data-anim="up"] { transform: translateY(20px); }
+[data-anim="right"] { transform: translateX(-20px); }
+[data-anim="zoom"] { transform: scale(1.05); }
+[data-anim].is-in { opacity: 1; transform: none; }
+
+/* DAC .u-textFade (大見出し) */
+.text-fade {
+  display: block;
+  opacity: 0; filter: blur(20px); transform: translate3d(0, 40%, 0);
+  transition: transform 1s, opacity 1s, filter 1s;
+}
+.text-fade.is-in { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
+
+/* ---------------------------------------------------------
+   Image mask reveal (Gorakadan .mask)
+   --------------------------------------------------------- */
+.mask {
+  -webkit-mask-image: linear-gradient(170deg, #000 38%, transparent 62%);
+          mask-image: linear-gradient(170deg, #000 38%, transparent 62%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+  -webkit-mask-position: 0% 100%; mask-position: 0% 100%;
+  opacity: 0;
+  transition:
+    -webkit-mask-position 4.5s var(--easing-easeOut02),
+    mask-position 4.5s var(--easing-easeOut02),
+    opacity 1.5s linear;
+}
+.mask.is-show { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; opacity: 1; }
+.mask .ph,
+.mask img {
+  transform: scale(1.1); filter: blur(3px);
+  transition: transform 2s var(--easing-easeOut02), filter 2s linear;
+}
+.mask.is-show .ph,
+.mask.is-show img { transform: scale(1); filter: blur(0); }
+
+/* ---------------------------------------------------------
+   Text flip (DAC .u-textFlip)
+   --------------------------------------------------------- */
+.text-flip { display: block; position: relative; line-height: 1; overflow: hidden; }
+.text-flip__item {
+  display: block; position: relative; width: 100%;
+  transition: opacity .3s, visibility .3s, transform .3s;
+}
+.text-flip__item--back {
+  position: absolute; top: 0; left: 0;
+  transform: translateY(100%); opacity: 0; visibility: hidden;
+}
+a:hover .text-flip__item--front { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+a:hover .text-flip__item--back { transform: translateY(0); opacity: 1; visibility: visible; }
+
+/* ---------------------------------------------------------
+   Arrow (DAC .u-arrow)
+   --------------------------------------------------------- */
+@keyframes arrowRight {
+  0% { transform: translate3d(0, 0, 0); }
+  49% { transform: translate3d(100%, 0, 0); }
+  50% { transform: translate3d(100%, 0, 0); visibility: hidden; }
+  51% { transform: translate3d(-100%, 0, 0); visibility: hidden; }
+  52% { transform: translate3d(-100%, 0, 0); visibility: visible; }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes arrowDown {
+  0% { transform: translate3d(0, 0, 0); }
+  49% { transform: translate3d(0, 100%, 0); }
+  50% { transform: translate3d(0, 100%, 0); visibility: hidden; }
+  51% { transform: translate3d(0, -100%, 0); visibility: hidden; }
+  52% { transform: translate3d(0, -100%, 0); visibility: visible; }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes arrowUp {
+  0% { transform: translate3d(0, 0, 0); }
+  49% { transform: translate3d(0, -100%, 0); }
+  50% { transform: translate3d(0, -100%, 0); visibility: hidden; }
+  51% { transform: translate3d(0, 100%, 0); visibility: hidden; }
+  52% { transform: translate3d(0, 100%, 0); visibility: visible; }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.u-arrow { display: block; overflow: hidden; width: 1em; line-height: 0; }
+.u-arrow svg { display: block; width: 100%; height: auto; }
+a:hover .u-arrow svg,
+button:hover .u-arrow svg { animation: arrowRight .6s backwards 1; }
+button:hover .u-arrow--down svg { animation-name: arrowDown; }
+button:hover .u-arrow--up svg { animation-name: arrowUp; }
+.scroll-arrow svg { animation: arrowDown 2s infinite; }
+
+/* ---------------------------------------------------------
+   Button (DAC .u-btn)  color: navy-800 / hover navy-600
+   --------------------------------------------------------- */
+.btn {
+  position: relative; z-index: 1; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 60px;
+  padding: 5px 45px 5px 20px;
+  border-radius: 40px;
+  background-color: var(--color-navy-800);
+  color: var(--text-inverse);
+  font-family: "Cormorant Garamond", "Shippori Mincho", serif;
+  font-size: 16px; font-weight: 600; letter-spacing: .08em;
+  text-align: center;
+  transition: padding .3s, background-color .3s;
+}
+.btn__icon { position: absolute; top: 50%; width: 1em; margin-top: -.5em; transition: transform .3s, opacity .3s; }
+.btn__icon--l { left: 20px; transform: translateX(-10px); opacity: 0; }
+.btn__icon--r { right: 20px; }
+a:hover .btn,
+.btn:hover { padding-left: 45px; padding-right: 15px; background-color: var(--color-navy-600); }
+a:hover .btn .btn__icon--l,
+.btn:hover .btn__icon--l { transform: translateX(0); opacity: 1; transition-delay: .15s; }
+a:hover .btn .btn__icon--r,
+.btn:hover .btn__icon--r { transform: translateX(10px); opacity: 0; }
+/* 濃色背景上 */
+.btn--inverse { background-color: var(--color-ivory); color: var(--color-navy-800); }
+a:hover .btn--inverse,
+.btn--inverse:hover { background-color: var(--color-white); }
+
+/* ---------------------------------------------------------
+   Underline link (Gorakadan .addLine / .link-after-line)
+   --------------------------------------------------------- */
+.add-line { position: relative; display: block; width: fit-content; padding-bottom: .3em; }
+.add-line__text { font-size: max(1vw, 15px); letter-spacing: .15em; line-height: 1.4; }
+.add-line__line {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 1px;
+  background-color: currentColor; transform-origin: left;
+  transition: transform 1.6s var(--easing-easeOut01);
+}
+.add-line:hover .add-line__line { transform: scaleX(0); transform-origin: right; transition-duration: .5s; }
+
+.link-line { position: relative; }
+.link-line::after {
+  content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px;
+  background-color: currentColor; transform: scaleX(0); transform-origin: right;
+  transition: transform 1.6s var(--easing-easeOut01);
+}
+.link-line:hover::after { transform: scaleX(1); transform-origin: left; transition-duration: .3s; }
+
+/* ---------------------------------------------------------
+   Header (DAC .gHeader)
+   --------------------------------------------------------- */
+.header {
+  background-color: rgba(247, 245, 240, 0);
+  color: var(--text-inverse);
+  box-shadow: inset 0 -1px 0 rgba(247, 245, 240, .6);
+  transition: background-color .3s, color .3s, box-shadow .3s;
+}
+.header.is-scrolled {
+  background-color: var(--color-ivory);
+  color: var(--text-primary);
+  box-shadow: inset 0 -1px 0 var(--color-line);
+}
+.header__cell { border-left: 1px solid rgba(247, 245, 240, .6); transition: border-color .3s; }
+.header.is-scrolled .header__cell { border-left-color: var(--color-line); }
+.header-gradient {
+  background-image: linear-gradient(to bottom, rgba(15, 27, 46, .4), rgba(15, 27, 46, 0));
+  transition: opacity .3s;
+}
+.header-gradient.is-hidden { opacity: 0; }
+
+/* menu button (DAC .gMenuBtn) */
+.menu-btn__bar { display: block; height: 1px; background-color: currentColor; transition: transform .3s; }
+.menu-btn__bar + .menu-btn__bar { margin-top: 8px; }
+.menu-btn[aria-expanded="true"] .menu-btn__bar:first-child { transform: translateY(4px) rotate(-45deg); }
+.menu-btn[aria-expanded="true"] .menu-btn__bar:last-child { transform: translateY(-5px) rotate(45deg); }
+body.is-menu-open .header { z-index: 1002; color: var(--text-inverse); background-color: transparent; box-shadow: inset 0 -1px 0 rgba(247, 245, 240, .6); }
+body.is-menu-open .header__cell { border-left-color: rgba(247, 245, 240, .6); }
+
+/* sp menu (Gorakadan .menu : clip-path + blur) */
+.sp-menu {
+  --durationV: .95s; --blurV: 10px; --opacityV: 0; --positionX: 80px; --delayV: 0s;
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+  transition: clip-path 1s var(--easing-easeOut01);
+}
+.sp-menu.is-open {
+  --blurV: 0px; --opacityV: 1; --positionX: 0px; --delayV: .4s;
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+}
+.sp-menu__item {
+  opacity: var(--opacityV); filter: blur(var(--blurV)); transform: translateX(var(--positionX));
+  transition: opacity var(--durationV) linear, filter var(--durationV) linear, transform var(--durationV) var(--easing-easeOut02);
+}
+.sp-menu__item:nth-child(1) { transition-delay: calc(.03s + var(--delayV)); }
+.sp-menu__item:nth-child(2) { transition-delay: calc(.06s + var(--delayV)); }
+.sp-menu__item:nth-child(3) { transition-delay: calc(.09s + var(--delayV)); }
+.sp-menu__item:nth-child(4) { transition-delay: calc(.12s + var(--delayV)); }
+.sp-menu__item:nth-child(5) { transition-delay: calc(.15s + var(--delayV)); }
+.sp-menu__item:nth-child(6) { transition-delay: calc(.18s + var(--delayV)); }
+.sp-menu__item:nth-child(7) { transition-delay: calc(.21s + var(--delayV)); }
+
+/* ---------------------------------------------------------
+   KV card (Gorakadan #kv-card)  動きは main.js (GSAP)
+   --------------------------------------------------------- */
+.kv-card__ttl > span { display: block; }
+.kv-card__ttl .card-char {
+  display: inline-block;
+  opacity: 0; transform: translateY(100%); filter: blur(5px);
+}
+.kv-card__con > span {
+  display: block;
+  opacity: 0; transform: translateY(2em); filter: blur(3px);
+}
+.js-card-pic { will-change: transform; }
+
+/* ---------------------------------------------------------
+   Lines (DAC .topAbout_line / Gorakadan news line)
+   --------------------------------------------------------- */
+.draw-line { transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--easing-easeOut01); }
+.draw-line.is-in { transform: scaleX(1); }
+
+.news-link__line::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px;
+  background-color: var(--color-navy-800);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 1.6s var(--easing-easeOut01);
+}
+.news-link:hover .news-link__line::before { transform: scaleX(1); transform-origin: left; transition-duration: .5s; }
+
+/* ---------------------------------------------------------
+   Swiper (Gorakadan pagination / scrollbar)
+   --------------------------------------------------------- */
+.pagination-dots { display: flex; gap: 10px; }
+.pagination-dots .swiper-pagination-bullet {
+  width: 5px; height: 5px; margin: 0 !important; border-radius: 50%;
+  background-color: var(--text-primary); opacity: .25; transition: opacity .6s linear;
+}
+.pagination-dots .swiper-pagination-bullet-active { opacity: 1; }
+.flow-scrollbar.swiper-scrollbar {
+  position: relative !important; left: 0 !important; bottom: 0 !important;
+  width: 100% !important; height: 1px !important; border-radius: 0 !important;
+  background-color: var(--color-line) !important;
+}
+.flow-scrollbar .swiper-scrollbar-drag { background-color: var(--color-navy-800); border-radius: 0; }
+
+/* contact box (DAC .gContact) */
+.contact-box .ph,
+.contact-box img { transition: transform .8s var(--easing-easeOut02); }
+.contact-box:hover .ph,
+.contact-box:hover img { transform: scale(1.03); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* 背景用ダミー：ラベルを右下へ */
+.ph--corner { align-items: flex-end; justify-content: flex-end; padding: 0 24px 24px 0; text-align: right; }
+
+/* Cormorant の数字をライニング数字に */
+.font-cormorant { font-variant-numeric: lining-nums; }
