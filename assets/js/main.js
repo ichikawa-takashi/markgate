@@ -7,7 +7,11 @@
      Smooth scroll (Lenis / DAC)
      ------------------------------------------------------- */
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
-  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+  if (hasGsap) {
+    gsap.registerPlugin(ScrollTrigger);
+    /* iOS Safari: アドレスバーの伸縮による resize で refresh が走りカクつくのを防ぐ */
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  }
 
   var lenis = null;
   if (window.Lenis) {
@@ -104,7 +108,13 @@
 
     /* cardEffects : コピー */
     var copies = kvCard.querySelector('.js-card-copies');
-    var cardTl = gsap.timeline({ paused: true });
+    var cardTl = gsap.timeline({
+      paused: true,
+      onComplete: function () {
+        /* アニメーション後は GPU レイヤーを解放 */
+        gsap.set(kvCard.querySelectorAll('.card-char, .kv-card__con > span'), { willChange: 'auto', filter: 'none' });
+      },
+    });
     cardTl
       .to(cardTtl.querySelectorAll('.card-char'), { duration: 1.6, opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.15, ease: 'power2.out' })
       .to(kvCard.querySelectorAll('.kv-card__con > span'), { duration: 1.8, opacity: 1, filter: 'blur(0px)', y: 0, stagger: 0.1, ease: 'power2.out' }, 0.25);
